@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talent + Opportunity | Conectando Talento con el Futuro</title>
+  <meta name="description" content="Plataforma de postulación de talento. Conectamos profesionales con oportunidades extraordinarias.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background decorative blobs -->
+  <div class="ambient-glow glow-purple" aria-hidden="true"></div>
+  <div class="ambient-glow glow-green" aria-hidden="true"></div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="#inicio" class="brand-logo" aria-label="Talent + Opportunity">
+        <div class="logo-mark" aria-hidden="true">
+          <span class="logo-t">T</span>
+          <span class="logo-plus">+</span>
+          <span class="logo-o">O</span>
+        </div>
+        <span class="brand-text">Talent <span class="text-gradient">+</span> Opportunity</span>
+      </a>
+
+      <nav class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#inicio" data-i18n="navHome">Inicio</a></li>
+          <li><a href="#beneficios" data-i18n="navAbout">Beneficios</a></li>
+          <li><a href="#postulacion" class="nav-btn-link" data-i18n="navApply">Postularme</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <!-- Language Selector -->
+          <div class="lang-switch" role="group" aria-label="Selector de idioma">
+            <button type="button" class="lang-btn active" id="lang-es" aria-pressed="true" data-lang="es">
+              <span class="lang-flag">🇪🇸</span> ES
+            </button>
+            <button type="button" class="lang-btn" id="lang-en" aria-pressed="false" data-lang="en">
+              <span class="lang-flag">🇺🇸</span> EN
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Welcome / Hero Section -->
+    <section class="hero-section" id="inicio">
+      <div class="container hero-container">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span data-i18n="heroBadge">Convocatoria Abierta • Talento Global</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="heroTitleStart">Tu talento merece la</span><br>
+          <span class="text-gradient" data-i18n="heroTitleGradient">oportunidad ideal.</span>
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          Conectamos a profesionales con el ecosistema de empresas más innovador. Sube tu CV en segundos y deja que nuestra plataforma analice tu perfil para las mejores vacantes.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#postulacion" class="btn btn-primary" data-i18n="heroCta">
+            Comenzar Postulación
+            <svg class="btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#beneficios" class="btn btn-outline" data-i18n="heroSecondaryCta">Conocer Proceso</a>
+        </div>
+
+        <!-- Single Highlight Stat: 100% Digital -->
+        <div class="hero-stats single-stat">
+          <div class="stat-card">
+            <span class="stat-number">100%</span>
+            <span class="stat-label" data-i18n="statDigital">Digital</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Propositions / How it works -->
+    <section class="process-section" id="beneficios">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag" data-i18n="processTag">Paso a Paso</span>
+          <h2 class="section-title" data-i18n="processTitle">¿Cómo funciona Talent + Opportunity?</h2>
+          <p class="section-subtitle" data-i18n="processSubtitle">Un proceso transparente, rápido y sin fricciones diseñado para ti.</p>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Step 1 -->
+          <div class="step-card">
+            <div class="step-icon-wrapper purple">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </div>
+            <span class="step-number">01</span>
+            <h3 class="step-title" data-i18n="step1Title">Completa tu perfil</h3>
+            <p class="step-desc" data-i18n="step1Desc">Ingresa tus datos de contacto básicos y adjunta tu Curriculum Vitae exclusivamente en formato PDF.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card">
+            <div class="step-icon-wrapper green">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <span class="step-number">02</span>
+            <h3 class="step-title" data-i18n="step2Title">Evaluación inteligente</h3>
+            <p class="step-desc" data-i18n="step2Desc">Analizamos de forma segura tu experiencia y competencias mediante herramientas avanzadas para vincularte con las mejores opciones.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <div class="step-icon-wrapper purple-green">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <span class="step-number">03</span>
+            <h3 class="step-title" data-i18n="step3Title">Conexión directa</h3>
+            <p class="step-desc" data-i18n="step3Desc">Podrás recibir notificaciones sobre oportunidades compatibles con tu perfil.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Application Form Section -->
+    <section class="form-section" id="postulacion">
+      <div class="container form-container">
+        
+        <div class="form-wrapper-card">
+          <!-- Header of Card -->
+          <div class="form-card-header">
+            <div class="pill-badge" data-i18n="formPill">Registro de Candidatos</div>
+            <h2 class="form-card-title" data-i18n="formTitle">Formulario de Postulación</h2>
+            <p class="form-card-subtitle" data-i18n="formSubtitle">
+              Por favor completa los 4 campos para que nuestro equipo evalúe tu perfil.
+            </p>
+          </div>
+
+          <!-- The Main Form -->
+          <form id="talentApplicationForm" novalidate autocomplete="on">
+            
+            <!-- Field 1: Nombre Completo -->
+            <div class="form-group" id="group-fullname">
+              <label for="fullName" class="form-label">
+                <span data-i18n="labelFullName">Nombre completo</span>
+                <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-container">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+                <input 
+                  type="text" 
+                  id="fullName" 
+                  name="fullName" 
+                  class="form-control" 
+                  placeholder="Ej. Sofia Martínez López" 
+                  data-i18n-ph="phFullName"
+                  autocomplete="name"
+                  required
+                  aria-describedby="fullname-error"
+                >
+                <span class="validation-status-icon" aria-hidden="true"></span>
+              </div>
+              <p class="error-feedback" id="fullname-error" role="alert"></p>
+            </div>
+
+            <!-- Field 2: Correo Electrónico -->
+            <div class="form-group" id="group-email">
+              <label for="email" class="form-label">
+                <span data-i18n="labelEmail">Correo electrónico</span>
+                <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-container">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  class="form-control" 
+                  placeholder="ejemplo@correo.com" 
+                  data-i18n-ph="phEmail"
+                  autocomplete="email"
+                  required
+                  aria-describedby="email-error"
+                >
+                <span class="validation-status-icon" aria-hidden="true"></span>
+              </div>
+              <p class="error-feedback" id="email-error" role="alert"></p>
+            </div>
+
+            <!-- Field 3: Teléfono -->
+            <div class="form-group" id="group-phone">
+              <label for="phone" class="form-label">
+                <span data-i18n="labelPhone">Teléfono de contacto</span>
+                <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-container">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  name="phone" 
+                  class="form-control" 
+                  placeholder="+52 55 1234 5678" 
+                  data-i18n-ph="phPhone"
+                  autocomplete="tel"
+                  required
+                  aria-describedby="phone-error phone-hint"
+                >
+                <span class="validation-status-icon" aria-hidden="true"></span>
+              </div>
+              <span class="input-hint" id="phone-hint" data-i18n="hintPhone">Incluye código de país o 10 dígitos locales</span>
+              <p class="error-feedback" id="phone-error" role="alert"></p>
+            </div>
+
+            <!-- Field 4: Carga exclusiva de CV en PDF -->
+            <div class="form-group" id="group-cv">
+              <label for="cvFileInput" class="form-label">
+                <span data-i18n="labelCv">Curriculum Vitae (Exclusivo PDF)</span>
+                <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+
+              <!-- Drag & Drop Container -->
+              <div class="file-dropzone" id="fileDropzone" tabindex="0" role="region" aria-label="Zona para arrastrar y soltar archivo PDF">
+                <input 
+                  type="file" 
+                  id="cvFileInput" 
+                  name="cvFile" 
+                  accept=".pdf,application/pdf" 
+                  class="file-input-hidden" 
+                  aria-describedby="cv-error cv-limit-hint"
+                >
+
+                <!-- Initial prompt view -->
+                <div class="dropzone-prompt" id="dropzonePrompt">
+                  <div class="dropzone-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="12" y1="18" x2="12" y2="12"></line>
+                      <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <p class="dropzone-title">
+                    <span class="dropzone-highlight" data-i18n="dropzoneClick">Haz clic para seleccionar</span> 
+                    <span data-i18n="dropzoneDrag">o arrastra tu CV aquí</span>
+                  </p>
+                  <p class="dropzone-subtitle" id="cv-limit-hint" data-i18n="dropzoneFormatNote">
+                    Únicamente archivos PDF (Tamaño máximo: 10 MB)
+                  </p>
+                  <div class="pdf-tag-badge">
+                    <span class="pdf-badge-text">PDF ONLY</span>
+                  </div>
+                </div>
+
+                <!-- Selected file preview badge -->
+                <div class="selected-file-preview hidden" id="filePreview">
+                  <div class="file-preview-left">
+                    <div class="file-pdf-icon" aria-hidden="true">
+                      <span>PDF</span>
+                    </div>
+                    <div class="file-meta">
+                      <span class="file-name" id="previewFileName">curriculum.pdf</span>
+                      <span class="file-size" id="previewFileSize">1.2 MB</span>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-remove-file" id="removeFileBtn" title="Eliminar archivo" aria-label="Eliminar archivo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <p class="error-feedback" id="cv-error" role="alert"></p>
+            </div>
+
+            <!-- Submit Button & Loader -->
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-submit" id="submitBtn">
+                <span class="btn-text" data-i18n="btnSubmit">Enviar Postulación</span>
+                <span class="btn-spinner hidden" id="submitSpinner" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <p class="form-privacy-note text-center" data-i18n="privacyNote">
+              Tu información será tratada de manera confidencial únicamente para fines de reclutamiento y vinculación laboral.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation Modal / Screen -->
+  <dialog class="confirmation-dialog" id="confirmationModal" aria-labelledby="confirmTitle">
+    <div class="confirmation-card">
+      <div class="success-icon-animated">
+        <svg viewBox="0 0 52 52" class="checkmark-svg">
+          <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none"/>
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+
+      <span class="confirm-badge" data-i18n="confirmSuccessBadge">¡Envío Exitoso!</span>
+      <h2 class="confirm-title" id="confirmTitle" data-i18n="confirmTitle">Postulación recibida</h2>
+      <p class="confirm-desc" data-i18n="confirmDesc">
+        Gracias por postularte a <strong>Talent + Opportunity</strong>. Tu información y tu CV en formato PDF han sido registrados correctamente y nuestro equipo comenzará su evaluación.
+      </p>
+
+      <!-- Summary of submitted data -->
+      <div class="confirm-summary">
+        <div class="summary-item">
+          <span class="summary-label" data-i18n="summaryCandidate">Candidato:</span>
+          <span class="summary-value" id="summaryName">-</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label" data-i18n="summaryEmail">Correo:</span>
+          <span class="summary-value" id="summaryEmail">-</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label" data-i18n="summaryPhone">Teléfono:</span>
+          <span class="summary-value" id="summaryPhone">-</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label" data-i18n="summaryCv">Archivo PDF:</span>
+          <span class="summary-value pdf-chip" id="summaryFile">-</span>
+        </div>
+      </div>
+
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-primary btn-full" id="closeConfirmModal" data-i18n="btnCloseModal">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="logo-mark small" aria-hidden="true">
+          <span class="logo-t">T</span>
+          <span class="logo-plus">+</span>
+          <span class="logo-o">O</span>
+        </div>
+        <span class="footer-title">Talent + Opportunity</span>
+      </div>
+      <p class="footer-copy">
+        &copy; <span id="currentYear"></span> Talent + Opportunity. <span data-i18n="footerRights">Todos los derechos reservados. Identidad verde, morado y blanco.</span>
+      </p>
+      <div class="footer-tags">
+        <span class="badge-tag">100% Digital</span>
+        <span class="badge-tag">HTML5 & CSS3</span>
+        <span class="badge-tag">JavaScript Vanilla</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript Logic -->
+  <!-- Chatbot Floating Widget & Conversation Window -->
+  <div class="chatbot-container" id="chatbotContainer">
+    <!-- Conversation Window -->
+    <section
+      class="chatbot-window hidden"
+      id="chatbotWindow"
+      role="dialog"
+      aria-labelledby="chatbotTitle"
+      aria-hidden="true"
+    >
+      <!-- Chatbot Header -->
+      <header class="chatbot-header">
+        <div class="chatbot-header-info">
+          <div class="chatbot-avatar" aria-hidden="true">
+            <span>T+O</span>
+            <span class="chatbot-online-dot"></span>
+          </div>
+          <div class="chatbot-title-group">
+            <h2 class="chatbot-title" id="chatbotTitle" data-i18n="chatTitle">Asistente Talent + Opportunity</h2>
+            <p class="chatbot-status">
+              <span class="chatbot-status-dot" aria-hidden="true"></span>
+              <span data-i18n="chatStatus">En línea</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="chatbot-header-actions">
+          <button
+            type="button"
+            class="chatbot-icon-btn"
+            id="chatbotClearBtn"
+            title="Reiniciar conversación"
+            aria-label="Reiniciar conversación"
+            data-i18n-title="chatClearTitle"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="chatbot-icon-btn"
+            id="chatbotCloseBtn"
+            title="Cerrar chat"
+            aria-label="Cerrar chat"
+            data-i18n-title="chatCloseTitle"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Feed -->
+      <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite" aria-relevant="additions">
+        <!-- Messages rendered dynamically by script.js -->
+      </div>
+
+      <!-- Quick Suggestions -->
+      <div class="chatbot-suggestions" id="chatbotSuggestions" aria-label="Preguntas rápidas">
+        <button type="button" class="chat-chip" data-chat-prompt="chatChip1" data-i18n="chatChip1">Vacantes disponibles</button>
+        <button type="button" class="chat-chip" data-chat-prompt="chatChip2" data-i18n="chatChip2">Requisitos de vacantes</button>
+        <button type="button" class="chat-chip" data-chat-prompt="chatChip3" data-i18n="chatChip3">Modalidad y ubicación</button>
+      </div>
+
+      <!-- Message Input Form -->
+      <form class="chatbot-input-area" id="chatbotForm" autocomplete="off">
+        <label for="chatbotInput" class="sr-only" data-i18n="chatInputLabel">Escribe tu mensaje</label>
+        <textarea
+          id="chatbotInput"
+          class="chatbot-input"
+          rows="1"
+          placeholder="Pregunta sobre nuestras vacantes..."
+          data-i18n-ph="chatPlaceholder"
+          maxlength="1000"
+        ></textarea>
+        <button
+          type="submit"
+          class="chatbot-send-btn"
+          id="chatbotSendBtn"
+          aria-label="Enviar mensaje"
+          data-i18n-title="chatSendTitle"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Floating Toggle Button -->
+    <button
+      type="button"
+      class="chatbot-toggle-btn"
+      id="chatbotToggleBtn"
+      aria-expanded="false"
+      aria-controls="chatbotWindow"
+      aria-label="Abrir asistente virtual"
+      data-i18n-title="chatToggleTitle"
+    >
+      <span class="chatbot-toggle-pulse" aria-hidden="true"></span>
+      <svg class="chatbot-toggle-icon icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <svg class="chatbot-toggle-icon icon-close hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
