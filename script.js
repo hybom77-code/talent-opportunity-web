@@ -13,8 +13,8 @@
 const N8N_WEBHOOK_URL = 'http://localhost:5678/webhook-test/talent-opportunity'; // Ej: 'https://tu-instancia-n8n.com/webhook/talent-opportunity'
 const N8N_CHATBOT_WEBHOOK_URL = 'https://talent-opportunity-chatbot.onrender.com/chat'; // Ej: 'http://localhost:5678/webhook/talent-opportunity-chat'
 
-let chatbotSessionId = null;
-let chatbotAccessToken = null;
+let chatbotSessionId = localStorage.getItem('chatbotSessionId') || null;
+let chatbotAccessToken = localStorage.getItem('chatbotAccessToken') || null;
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
@@ -864,6 +864,8 @@ function resetChatConversation() {
 
     chatbotSessionId = null;
     chatbotAccessToken = null;
+    localStorage.removeItem('chatbotSessionId');
+    localStorage.removeItem('chatbotAccessToken');
 
     chatHasUserMessages = false;
 
@@ -965,6 +967,9 @@ async function sendChatMessage(rawMessage) {
       if (rawData.session_id && rawData.access_token) {
         chatbotSessionId = rawData.session_id;
         chatbotAccessToken = rawData.access_token;
+
+        localStorage.setItem('chatbotSessionId', chatbotSessionId);
+        localStorage.setItem('chatbotAccessToken', chatbotAccessToken);
       }
 
       const replyText = extractBotReplyText(rawData);
