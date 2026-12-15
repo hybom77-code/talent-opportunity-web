@@ -10,7 +10,7 @@
 // ⚡ URL DEL WEBHOOK DE N8N (PRODUCCIÓN)
 // Ingresa aquí la URL de tu nodo Webhook en n8n:
 // =========================================================================
-const N8N_WEBHOOK_URL = 'http://localhost:5678/webhook-test/talent-opportunity'; // Ej: 'https://tu-instancia-n8n.com/webhook/talent-opportunity'
+const N8N_WEBHOOK_URL = 'https://ivonnes-macbook-pro-2.tail57ebae.ts.net/webhook/talent-opportunity'; // Ej: 'https://tu-instancia-n8n.com/webhook/talent-opportunity'
 const N8N_CHATBOT_WEBHOOK_URL = 'https://talent-opportunity-chatbot.onrender.com/chat'; // Ej: 'http://localhost:5678/webhook/talent-opportunity-chat'
 
 let chatbotSessionId = localStorage.getItem('chatbotSessionId') || null;
