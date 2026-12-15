@@ -13,6 +13,9 @@
 const N8N_WEBHOOK_URL = 'http://localhost:5678/webhook-test/talent-opportunity'; // Ej: 'https://tu-instancia-n8n.com/webhook/talent-opportunity'
 const N8N_CHATBOT_WEBHOOK_URL = 'https://talent-opportunity-chatbot.onrender.com/chat'; // Ej: 'http://localhost:5678/webhook/talent-opportunity-chat'
 
+let chatbotSessionId = null;
+let chatbotAccessToken = null;
+
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 1. Diccionario de Traducciones (i18n)
@@ -755,16 +758,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const chatbotInput = document.getElementById('chatbotInput');
   const chatbotSendBtn = document.getElementById('chatbotSendBtn');
 
-  let chatSessionId = createChatSessionId();
   let chatHasUserMessages = false;
   let chatIsWaitingReply = false;
+  
 
-  function createChatSessionId() {
-    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-      return window.crypto.randomUUID();
-    }
-    return `chat-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-  }
+  
 
   function formatChatTime(date = new Date()) {
     return date.toLocaleTimeString(currentLang === 'es' ? 'es-MX' : 'en-US', {
@@ -858,14 +856,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function resetChatConversation() {
+  
+function resetChatConversation() {
     if (!chatbotMessages) return;
+
     chatbotMessages.innerHTML = '';
-    chatSessionId = createChatSessionId();
+
+    chatbotSessionId = null;
+    chatbotAccessToken = null;
+
     chatHasUserMessages = false;
+
     if (chatbotSuggestions) chatbotSuggestions.classList.remove('hidden');
+
     appendChatMessage('bot', translations[currentLang].chatWelcome, { isWelcome: true });
-  }
+}
+
 
   function setChatbotOpen(isOpen) {
     if (!chatbotWindow || !chatbotToggleBtn) return;
@@ -908,7 +914,8 @@ document.addEventListener('DOMContentLoaded', () => {
     chatbotInput.style.height = `${Math.min(chatbotInput.scrollHeight, 96)}px`;
   }
 
-  async function sendChatMessage(rawMessage) {
+ 
+async function sendChatMessage(rawMessage) {
     const message = rawMessage.trim();
     if (!message || chatIsWaitingReply) return;
 
@@ -932,24 +939,33 @@ document.addEventListener('DOMContentLoaded', () => {
     showTypingIndicator();
 
     try {
+      const requestData = {
+        pregunta: message
+      };
+
+      if (chatbotSessionId && chatbotAccessToken) {
+        requestData.session_id = chatbotSessionId;
+        requestData.access_token = chatbotAccessToken;
+      }
+
       const response = await fetch(targetChatWebhook, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({
-    pregunta: message
-       })
+        body: JSON.stringify(requestData)
       });
 
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
 
-      const contentType = response.headers.get('content-type') || '';
-      const rawData = contentType.includes('application/json')
-        ? await response.json()
-        : await response.text();
+      const rawData = await response.json();
+
+      if (rawData.session_id && rawData.access_token) {
+        chatbotSessionId = rawData.session_id;
+        chatbotAccessToken = rawData.access_token;
+      }
 
       const replyText = extractBotReplyText(rawData);
       removeTypingIndicator();
@@ -960,7 +976,7 @@ document.addEventListener('DOMContentLoaded', () => {
         appendChatMessage('bot', replyText);
       }
     } catch (err) {
-      console.error('[Talent + Opportunity Chatbot] Error al conectar con n8n:', err);
+      console.error('[Talent + Opportunity Chatbot] Error al conectar con LangGraph:', err);
       removeTypingIndicator();
       appendChatMessage('bot', translations[currentLang].chatConnectionError, { isError: true });
     } finally {
